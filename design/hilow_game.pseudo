@@ -1,29 +1,52 @@
 # IT 140 Module Four Assignment
 # Higher/Lower Game Pseudocode Template
-#
-# Complete the TODO prompts below with your own pseudocode.
-# Keep this file in .pseudo format for submission.
-#
-# Use clear indentation to show decisions and repeated behavior.
-# Your finished pseudocode should address every requirement in the
-# current Module Four Assignment Guidelines and Rubric.
 
-START hilow_game
+START
 
-    # Establish a valid guessing range.
-    TODO: Obtain the lower and upper bounds.
-    TODO: Repeat as needed until the bounds satisfy the requirement.
+    DISPLAY "Welcome to the Higher/Lower Guessing Game!"
 
-    # Establish the number the player is trying to guess.
-    TODO: Generate the required random number from the valid range.
+    DISPLAY "Enter the lower bound:"
+    INPUT lower_bound
 
-    # Play the game.
-    TODO: Obtain and validate a guess using the selected bounds.
-    TODO: Repeat the required game behavior until the correct guess.
-        TODO: Compare a valid guess and provide the required feedback.
-        TODO: Obtain and validate another guess when play continues.
+    DISPLAY "Enter the upper bound:"
+    INPUT upper_bound
 
-END hilow_game
+    WHILE lower_bound >= upper_bound
+        DISPLAY "Invalid input. The lower bound must be less than the upper bound."
 
-# === References ===
-# TODO: Add references for sources you used, or delete this line if unused.
+        DISPLAY "Enter the lower bound:"
+        INPUT lower_bound
+
+        DISPLAY "Enter the upper bound:"
+        INPUT upper_bound
+    END WHILE
+
+    SET secret_number = RANDOM NUMBER between lower_bound and upper_bound
+
+    DISPLAY "I am thinking of a number between", lower_bound, "and", upper_bound
+
+    SET guess = lower_bound - 1
+
+    WHILE guess != secret_number
+
+        DISPLAY "Enter your guess:"
+        INPUT guess
+
+        IF guess < lower_bound OR guess > upper_bound THEN
+            DISPLAY "Invalid guess. Please enter a number within the given range."
+
+        ELSE IF guess < secret_number THEN
+            DISPLAY "Your guess is too low. Try a higher number."
+
+        ELSE IF guess > secret_number THEN
+            DISPLAY "Your guess is too high. Try a lower number."
+
+        ELSE
+            DISPLAY "Congratulations! You guessed the correct number!"
+        END IF
+
+    END WHILE
+
+    DISPLAY "Thank you for playing!"
+
+END
